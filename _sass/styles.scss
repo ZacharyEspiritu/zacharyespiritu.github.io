@@ -1995,6 +1995,15 @@ figure.highlight {
     }
   }
 
+  .publication-group-note {
+    margin: 12px 0 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--topic-rule);
+    font-style: italic;
+    text-align: center;
+    color: var(--topic-ink);
+  }
+
   .additional-publications {
     margin-top: 12px;
     padding-top: 12px;

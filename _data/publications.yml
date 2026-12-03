@@ -91,6 +91,7 @@
           the plaintext of queries (and thus, the indexed values).
 
 - topic: Breaking isolation in multi-tenant and multi-agent systems
+  note: (more publications under embargo)
   publications:
     - title: "Plaintext Recovery Against Post-Filtering Access Control"
       year: 2026

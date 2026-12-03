@@ -151,6 +151,9 @@ layout: default
                                 {% endfor %}
                             </details>
                         {% endif %}
+                        {% if group.note %}
+                            <p class="publication-group-note">{{ group.note | escape }}</p>
+                        {% endif %}
                     </section>
                 {% endfor %}
             </div>
