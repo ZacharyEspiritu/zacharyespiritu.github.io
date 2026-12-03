@@ -116,7 +116,7 @@
         - name: Full Version
           url: "https://arxiv.org/abs/2608.11730"
 
-- topic: Formal methods for cryptographic systems
+- topic: New formal methods for cryptographic systems
   publications:
     - title: "PolySys: an Algebraic Leakage Attack Engine"
       year: 2025
@@ -169,7 +169,7 @@
           network inference algorithm that efficiently handles the types of "leakage
           networks" commonly seen in encrypted search.
 
-- topic: Building privacy-preserving systems
+- topic: Building privacy-preserving, real-world systems
   publications:
     - title: "tigro: Trust Infrastructure for Grassroots Organizing via Grounded Digital Annotations"
       year: 2026
