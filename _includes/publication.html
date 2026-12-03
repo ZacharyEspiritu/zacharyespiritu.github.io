@@ -1,0 +1,25 @@
+{% assign publication = include.publication %}
+<div class="publication-item">
+    <h4 class="publication-title">{{ publication.title }}</h4>
+    <div class="authors">
+        {% for author in publication.authors %}{% if author.website %}<a href="{{ author.website }}">{% endif %}<span{% if author.self %} class="author-self"{% endif %}>{{ author.name }}</span>{% if author.website %}</a>{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}{% if publication.alphabetical %} <span class="asterism">⁂</span>{% endif %}
+    </div>
+    {% for venue in publication.venue %}
+        <div class="venue">
+            {{ venue.name }} <span class="acronym">({{ venue.acronym }} {{ publication.year }})</span>
+        </div>
+    {% endfor %}
+    {% if publication.distinction %}
+        <div class="distinction"><strong><span aria-hidden="true">★</span> {{ publication.distinction | escape }}</strong></div>
+    {% endif %}
+    {% if publication.abstract %}
+        <div class="abstract">
+            {{ publication.abstract | markdownify }}
+        </div>
+    {% endif %}
+    <div class="links">
+        {% for link in publication.links %}
+            <a href="{{ link.url }}">{{ link.name }}</a>
+        {% endfor %}
+    </div>
+</div>

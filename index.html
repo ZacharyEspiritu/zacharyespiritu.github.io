@@ -16,7 +16,6 @@ layout: default
         <div class="right">
             {% include navigation_links.html %}
             <div class="commit-history">
-                {% assign site_repository = site.github["public_repositories"] | last %}
                 Last updated with commit
                 <span class="commit-sha">
                     <a href="https://github.com/ZacharyEspiritu/zacharyespiritu.github.io/commits/master">
@@ -125,66 +124,35 @@ layout: default
     <div class="wrapper">
         <div class="small-wrapper">
             <div class="section-box">
-                <div class="section-title black-text">Publications</div>
+                <div class="section-title black-text">Selected Publications</div>
             </div>
-            <div class="cv-section-intro centered">
+            <div class="cv-section-intro centered section-note">
                 <p>
-                    <span class="asterism">⁂</span> denotes authors listed alphabetically. Click blurbs to expand.
+                    Publications grouped by research agenda. <span class="asterism">⁂</span> denotes authors listed alphabetically.
                 </p>
             </div>
             <div>
-                {% assign pubnum = 0 %}
-                {% for yeargroup in site.data.publications %}
-                    {% assign pubnum = pubnum | plus: yeargroup.publications.size %}
-                {% endfor %}
-                {% for yeargroup in site.data.publications %}
-                    <div class="publication-year-line-break"></div>
-                    <div class="publication-year-container">
-                        <div class="year-date">
-                            {{ yeargroup.year }}
-                        </div>
+                {% for group in site.data.publications %}
+                    <section class="publication-group">
+                        <h3 class="publication-topic">{{ group.topic }}</h3>
                         <div class="publication-items">
-                            {% for publication in yeargroup.publications %}
-
-                                <div class="publication-item">
-                                    <div class="publication-number">
-                                        {{ pubnum }}
-                                        {% assign pubnum = pubnum | minus: 1 %}
-                                    </div>
-                                    <div class="publication-details">
-                                        <div class="title">
-                                            {{ publication.title }}
-                                        </div>
-                                        <div class="authors">
-                                            {% for author in publication.authors %}{% if author.website %}<a href="{{ author.website }}" style="text-decoration: none;">{% endif %}<span {% if author.self %}style="font-weight: 600;"{% endif %}>{{ author.name }}</span>{% if author.website %}</a>{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}{% if publication.alphabetical %} <span class="asterism">⁂</span>{% endif %}
-                                        </div>
-                                        {% for venue in publication.venue %}
-                                            <div class="venue">
-                                                {{ venue.name }} <span class="acronym">({{ venue.acronym }})</span> {% if venue.location %} ({{ venue.location }}){% endif %}
-                                            </div>
-                                        {% endfor %}
-                                        {% if publication.abstract %}
-                                            <div class="abstract abstract-hidden">
-                                                {{ publication.abstract | markdownify }}
-                                            </div>
-                                        {% endif %}
-                                        <div class="links">
-                                            {% for link in publication.links %}
-                                                <a href="{{ link.url }}" style="text-decoration: none; text-transform: lowercase;">{{ link.name }}</a>&nbsp;&nbsp;
-                                            {% endfor %}
-                                        </div>
-                                    </div>
-                                </div>
+                            {% for publication in group.publications %}
+                                {% unless publication.show_more %}
+                                    {% include publication.html publication=publication %}
+                                {% endunless %}
                             {% endfor %}
                         </div>
-                    </div>
+                        {% assign additional_publications = group.publications | where_exp: "paper", "paper.show_more == true" %}
+                        {% if additional_publications.size > 0 %}
+                            <details class="additional-publications">
+                                <summary><span class="show-more">Show {{ additional_publications.size }} more publication{% if additional_publications.size != 1 %}s{% endif %}</span><span class="show-less">Show less</span></summary>
+                                {% for publication in additional_publications %}
+                                    {% include publication.html publication=publication %}
+                                {% endfor %}
+                            </details>
+                        {% endif %}
+                    </section>
                 {% endfor %}
-                <script>
-                    const abstracts = document.querySelectorAll('.abstract');
-                    abstracts.forEach(abstract => abstract.addEventListener('click', () => {
-                        abstract.classList.toggle('abstract-hidden');
-                    }));
-                </script>
             </div>
         </div>
     </div>
@@ -219,9 +187,7 @@ layout: default
             <div class="section-box">
                 <div class="section-title black-text">Teaching</div>
             </div>
-            <div class="cv-section-intro">
-            </div>
-            <div class="cv-section-intro centered">
+            <div class="cv-section-intro centered section-note">
                 <p>
                     I served as a teaching assistant every semester I was
                     at Brown University, sometimes even during semesters I wasn't

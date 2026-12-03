@@ -1,6 +1,7 @@
-- year: 2026
+- topic: Cryptanalysis of confidential computing and cryptographic systems
   publications:
     - title: "Snapshots of TEE-Based Encrypted Databases Leak Plaintext Histograms via Dendrochronology"
+      year: 2026
       authors:
         - name: Zachary Espiritu
           affiliation: MongoDB Research and New York University
@@ -9,22 +10,13 @@
         - name: 33rd ACM SIGSAC Conference on Computer and Communications Security
           acronym: CCS
           location: The Hague, Netherlands
-        - name: BlackHat Europe
-          acronym: BHEU
-          location: London, United Kingdom
+      distinction: Selected talk at BlackHat Europe 2026
       abstract: >
-          Arborists use _dendrochronology_, or the study of tree "growth rings"
-          (as in, the plant), to infer past environmental events. We identify an
-          analogous, exploitable phenomenon in the B+-tree indexes used by several
-          <i>encrypted databases</i> (EDBs) based on <i>trusted execution environments</i>
-          (TEEs). Such EDBs have been cryptanalyzed as leaking the <i>order</i> of
-          indexed values, but not the histogram (or <i>frequency</i> of each value), with respect to a weaker class of
-          <i>snapshot adversaries</i>. Such <i>order-only</i> leakage substantially reduces
-          the effectiveness of possible inference attacks.
-          We show, in fact, <i>frequency is recoverable</i> in the snapshot model from
-          many TEE-based EDBs, even if the TEE itself is "secure". We show attacks that enable stronger
-          inference attacks on several TEE-based EDBs and point to broader lessons for TEE
-          applications designed around legacy code.
+          Arborists use "dendrochronology" to infer information from tree rings (as in, the plant). I show
+           an analogous, exploitable phenomenon in Microsoft SQL Server's Always
+          Encrypted with Secure Enclaves, Alibaba's ApsaraDB Always-Confidential, and 9 more
+           databases allowing an attacker to extract the database's histogram of plaintext
+          values, enabling plaintext reconstruction attacks.
       links:
         - name: Proceedings
           url: "https://dl.acm.org/doi/10.1145/3830454.3846542"
@@ -32,7 +24,76 @@
           url: "https://eprint.iacr.org/2026/2465"
         - name: Blog Post
           url: "/blog/dendrochronology"
+    - title: "Leafblower: A Leakage Attack Against TEE-Based Encrypted Databases"
+      year: 2026
+      authors:
+        - name: Zachary Espiritu
+          affiliation: MongoDB Research
+          self: true
+        - name: Seny Kamara
+          affiliation: Brown University and MongoDB Research
+          website: "https://www.senykamara.com/"
+        - name: Tarik Moataz
+          affiliation: MongoDB Research
+          website: "https://tarikmoataz.com/"
+        - name: Valentin Ogier
+          affiliation: NetApp
+          website: "https://www.linkedin.com/in/valentin-ogier-4831b11a1/"
+      alphabetical: true
+      venue:
+        - name: 47th IEEE Symposium on Security and Privacy
+          acronym: S&P
+          location: San Francisco, CA, USA
+      links:
+        - name: Proceedings
+          url: "https://www.computer.org/csdl/proceedings-article/sp/2026/606500a129/2bojvbCyc6I"
+        - name: Paper
+          url: "/papers/leafblower-sp2026.pdf"
+        - name: Short Talk (10 min)
+          url: "https://drive.google.com/file/d/1b8eRGvOIO3Luy04V_mhE-ZcUyhvHW0Wb/view?usp=sharing"
+        - name: Extended Talk (60 min)
+          url: "https://www.youtube.com/watch?v=UE471UInufc"
+      abstract: >
+          Attack against a class of TEE-based encrypted
+          databases. We show a _multi-snapshot external memory adversary_
+          (significantly weaker than the traditional, <i>persistent</i> TEE adversaries) can learn
+          the plaintext of queries to a database running entirely inside of a TEE by
+          exploiting B+-tree invariants
+          that are observable from the updates to
+          encrypted index files.
+    - title: "Attacks on Encrypted Response-Hiding Range Search Schemes in Multiple Dimensions"
+      show_more: true
+      year: 2023
+      authors:
+        - name: Evangelia Anna Markatou
+          affiliation: Brown University
+          website: "https://markatou.github.io/"
+        - name: Francesca Falzon
+          affiliation: University of Chicago and Brown University
+          website: "https://ffalzon.github.io/"
+        - name: Zachary Espiritu
+          affiliation: Brown University
+          self: true
+        - name: Roberto Tamassia
+          affiliation: Brown University
+          website: "https://www.tamassia.net/"
+      venue:
+        - name: Privacy Enhancing Technologies Symposium 2023
+          acronym: PETS
+          location: Lausanne, Switzerland
+      links:
+        - name: Article
+          url: "https://doi.org/10.56553/popets-2023-0106"
+      abstract: >
+          Algorithmic leakage attacks against encrypted, response-hiding,
+          multi-dimensional range search schemes. We use data structural,
+          invariant-based reasoning to demonstrate how to fully recover
+          the plaintext of queries (and thus, the indexed values).
+
+- topic: Breaking isolation in multi-tenant and multi-agent systems
+  publications:
     - title: "Plaintext Recovery Against Post-Filtering Access Control"
+      year: 2026
       authors:
         - name: Zachary Espiritu
           affiliation: MongoDB Research
@@ -45,23 +106,72 @@
           acronym: SEC
           location: Baltimore, MD, USA
       abstract: >
-          Fine-grained access control (FGAC) mechanisms such as row-level security
-          (RLS) and document-level security (DLS) are widely deployed in multi-tenant
-          databases. FGAC implementations
-          often use post-filtering where untrusted queries run over all data and
-          private results are redacted afterwards. Prior work shows this approach
-          can lead to side-channels that enable attackers to test if a chosen value
-          exists in unseen data, but otherwise do not enable the
-          efficient recovery of rich, high-entropy data like full records or text
-          documents. We show these side-channels are more damaging than previously
-          thought—using <i>rich</i> query interfaces (e.g., range, prefix, and conjunctive
-          predicates), we amplify existence leakage into <i>rich</i> reconstruction attacks.
+          Timing and scoring side channels in multi-tenant databases allow malicious queriers to
+          completely and efficiently reconstruct documents of other tenants by leveraging
+          rich query interfaces.
       links:
         - name: Proceedings
           url: "https://www.usenix.org/conference/usenixsecurity26/presentation/espiritu"
         - name: Full Version
           url: "https://arxiv.org/abs/2608.11730"
+
+- topic: Formal methods for cryptographic systems
+  publications:
+    - title: "PolySys: an Algebraic Leakage Attack Engine"
+      year: 2025
+      authors:
+        - name: Zachary Espiritu
+          affiliation: MongoDB Research
+          self: true
+        - name: Seny Kamara
+          affiliation: Brown University and MongoDB Research
+          website: "https://www.senykamara.com/"
+        - name: Tarik Moataz
+          affiliation: MongoDB Research
+          website: "https://tarikmoataz.com/"
+        - name: Andrew Park
+          affiliation: Carnegie Mellon University and MongoDB Research
+          website: "https://andyp223.github.io/"
+      alphabetical: true
+      venue:
+        - name: 34th USENIX Security Symposium
+          acronym: SEC
+          location: Seattle, WA, USA
+      links:
+        - name: Proceedings
+          url: "https://www.usenix.org/conference/usenixsecurity25/presentation/espiritu"
+      abstract: >
+          Polynomial-system-based theory for modeling leakage profiles and automatically
+          evaluating their security in provably optimal ways via SAT solvers.
+    - title: "Bayesian Leakage Analysis: A Framework for Analyzing Leakage in Encrypted Search"
+      year: 2025
+      authors:
+        - name: Zachary Espiritu
+          affiliation: MongoDB Research
+          self: true
+        - name: Seny Kamara
+          affiliation: Brown University and MongoDB Research
+          website: "https://www.senykamara.com/"
+        - name: Tarik Moataz
+          affiliation: MongoDB Research
+          website: "https://tarikmoataz.com/"
+      alphabetical: true
+      venue:
+        - name: IACR Communications of Cryptology, Volume 2, Issue 1
+          acronym: CIC
+      links:
+        - name: Article
+          url: "https://doi.org/10.62056/a36c0lmol"
+      abstract: >
+          Bayesian-network-based theory for modeling leakage profiles and mathematically
+          evaluating their security in provably optimal ways. We also come up with a new
+          network inference algorithm that efficiently handles the types of "leakage
+          networks" commonly seen in encrypted search.
+
+- topic: Building privacy-preserving systems
+  publications:
     - title: "tigro: Trust Infrastructure for Grassroots Organizing via Grounded Digital Annotations"
+      year: 2026
       authors:
         - name: Leah Namisa Rosenbloom
           affiliation: Northeastern University
@@ -93,46 +203,9 @@
       links:
         - name: Article
           url: "https://doi.org/10.56553/popets-2026-0052"
-    - title: "Leafblower: A Leakage Attack Against TEE-Based Encrypted Databases"
-      authors:
-        - name: Zachary Espiritu
-          affiliation: MongoDB Research
-          self: true
-        - name: Seny Kamara
-          affiliation: Brown University and MongoDB Research
-          website: "https://www.senykamara.com/"
-        - name: Tarik Moataz
-          affiliation: MongoDB Research
-          website: "https://tarikmoataz.com/"
-        - name: Valentin Ogier
-          affiliation: NetApp
-          website: "https://www.linkedin.com/in/valentin-ogier-4831b11a1/"
-      alphabetical: true
-      venue:
-        - name: 47th IEEE Symposium on Security and Privacy
-          acronym: S&P
-          location: San Francisco, CA, USA
-      links:
-        - name: Proceedings
-          url: "https://www.computer.org/csdl/proceedings-article/sp/2026/606500a129/2bojvbCyc6I"
-        - name: Paper
-          url: "/papers/leafblower-sp2026.pdf"
-        - name: Short Talk (10 min)
-          url: "https://drive.google.com/file/d/1b8eRGvOIO3Luy04V_mhE-ZcUyhvHW0Wb/view?usp=sharing"
-        - name: Extended Talk (60 min)
-          url: "https://www.youtube.com/watch?v=UE471UInufc"
-      abstract: >
-          Attack against a class of TEE-based encrypted
-          databases. It allows a _multi-snapshot external memory adversary_
-          (significantly weaker than the traditional, <i>persistent</i> TEE adversaries,
-          as it can't see anything happening <i>during</i> an operation's execution) to learn
-          the plaintext of `INSERT` operations on a SQLite database running
-          inside of Gramine. We do this by exploiting B+-tree invariants
-          that are observable just from snapshots of
-          encrypted index files.
-- year: 2025
-  publications:
     - title: "Structured Encryption and Distribution-aware Leakage Suppression"
+      show_more: true
+      year: 2025
       authors:
         - name: Marilyn George
           affiliation: MongoDB Research
@@ -157,55 +230,9 @@
           New, static, distribution-aware, replication-based leakage suppressors with
           better performance than existing full suppressors (Kamara et al. (2018);
           George et al. (2022)) and prior replication-based suppressors (Pancake, Waffle).
-    - title: "PolySys: an Algebraic Leakage Attack Engine"
-      authors:
-        - name: Zachary Espiritu
-          affiliation: MongoDB Research
-          self: true
-        - name: Seny Kamara
-          affiliation: Brown University and MongoDB Research
-          website: "https://www.senykamara.com/"
-        - name: Tarik Moataz
-          affiliation: MongoDB Research
-          website: "https://tarikmoataz.com/"
-        - name: Andrew Park
-          affiliation: Carnegie Mellon University and MongoDB Research
-          website: "https://andyp223.github.io/"
-      alphabetical: true
-      venue:
-        - name: 34th USENIX Security Symposium
-          acronym: SEC
-          location: Seattle, WA, USA
-      links:
-        - name: Proceedings
-          url: "https://www.usenix.org/conference/usenixsecurity25/presentation/espiritu"
-      abstract: >
-          Polynomial-system-based theory for modeling leakage profiles and automatically
-          evaluating their security in provably optimal ways via SAT solvers.
-    - title: "Bayesian Leakage Analysis: A Framework for Analyzing Leakage in Encrypted Search"
-      authors:
-        - name: Zachary Espiritu
-          affiliation: MongoDB Research
-          self: true
-        - name: Seny Kamara
-          affiliation: Brown University and MongoDB Research
-          website: "https://www.senykamara.com/"
-        - name: Tarik Moataz
-          affiliation: MongoDB Research
-          website: "https://tarikmoataz.com/"
-      alphabetical: true
-      venue:
-        - name: IACR Communications of Cryptology, Volume 2, Issue 1
-          acronym: CIC
-      links:
-        - name: Article
-          url: "https://doi.org/10.62056/a36c0lmol"
-      abstract: >
-          Bayesian-network-based theory for modeling leakage profiles and mathematically
-          evaluating their security in provably optimal ways. We also come up with a new
-          network inference algorithm that efficiently handles the types of "leakage
-          networks" commonly seen in encrypted search.
     - title: "Sequentially Consistent Concurrent Encrypted Multimaps"
+      show_more: true
+      year: 2025
       authors:
         - name: Archita Agarwal
           affiliation: MongoDB Research
@@ -225,9 +252,8 @@
           New definitions, schemes, and implementations for encrypted multimaps that
           are sequentially consistent, a consistency model that closely resembles
           the transactional guarantees of common real-world databases.
-- year: 2024
-  publications:
     - title: "Synq: An Encrypted Database for Public Policy Studies"
+      year: 2024
       authors:
         - name: Zachary Espiritu
           affiliation: MongoDB Research
@@ -253,9 +279,9 @@
           In collaboration with Brown's Policy Lab, a system for encrypted, multi-party,
           data analytics specifically designed to support a government-mandated study
           run by the Massachusetts's Department of Public Health on the opioid epidemic.
-- year: 2023
-  publications:
     - title: "Range Search over Encrypted Multi-Attribute Data"
+      show_more: true
+      year: 2023
       authors:
         - name: Francesca Falzon
           affiliation: Brown University and University of Chicago
@@ -278,35 +304,9 @@
           url: "https://doi.org/10.14778/3574245.3574247"
       abstract: >
           New schemes for encrypted, multi-dimensional range search.
-    - title: "Attacks on Encrypted Response-Hiding Range Search Schemes in Multiple Dimensions"
-      authors:
-        - name: Evangelia Anna Markatou
-          affiliation: Brown University
-          website: "https://markatou.github.io/"
-        - name: Francesca Falzon
-          affiliation: University of Chicago and Brown University
-          website: "https://ffalzon.github.io/"
-        - name: Zachary Espiritu
-          affiliation: Brown University
-          self: true
-        - name: Roberto Tamassia
-          affiliation: Brown University
-          website: "https://www.tamassia.net/"
-      venue:
-        - name: Privacy Enhancing Technologies Symposium 2023
-          acronym: PETS
-          location: Lausanne, Switzerland
-      links:
-        - name: Article
-          url: "https://doi.org/10.56553/popets-2023-0106"
-      abstract: >
-          Algorithmic leakage attacks against encrypted, response-hiding,
-          multi-dimensional range search schemes. We use data structural,
-          invariant-based reasoning to demonstrate how to fully recover
-          the plaintext of queries (and thus, the indexed values).
-- year: 2022
-  publications:
     - title: Time- and Space-Efficient Aggregate Range Queries on Encrypted Databases
+      show_more: true
+      year: 2022
       authors:
         - name: Zachary Espiritu
           affiliation: Brown University
