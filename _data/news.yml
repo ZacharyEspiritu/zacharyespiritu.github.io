@@ -1,5 +1,10 @@
 - date: Dec 2026
   text: >
+      I presented ["Dendrochronology Attacks"](https://blackhat.com/europe/briefings/schedule/#dendrochronology-attacks-breaking-tee-based-encrypted-databases-without-breaking-the-tee-56307)
+      at [BlackHat Europe](https://blackhat.com/europe/) in London on December 9!
+
+- date: Dec 2026
+  text: >
       I presented ["Dendrochronology"](https://eprint.iacr.org/2026/2465)
       in-person at [New York University](https://cs.nyu.edu/cryptosec/seminars/)
       on December 1!

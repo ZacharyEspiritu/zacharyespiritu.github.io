@@ -1,7 +1,7 @@
 # Events appear in the order listed. Remove past events manually.
 # Dates are display text; descriptions support Markdown, including links.
 # Set this file to [] to hide the events panel.
-- date: "Dec 8–9"
+- date: "Dec 9–10"
   text: >-
     Presenting ["Dendrochronology Attacks"](https://blackhat.com/europe/briefings/schedule/#dendrochronology-attacks-breaking-tee-based-encrypted-databases-without-breaking-the-tee-56307)
     at BlackHat Europe in London, UK
