@@ -52,8 +52,6 @@ collections:
   notes:
     output: true
     permalink: /notes/:slug/
-  experience:
-    output: false
   teaching:
     output: false
   education:

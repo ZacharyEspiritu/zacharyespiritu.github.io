@@ -160,16 +160,15 @@ layout: default
         </div>
     </div>
 </section>
-{% comment %}
-<section class="cv-section">
+<section class="cv-section gray-cv-section">
     <div class="wrapper">
         <div class="small-wrapper">
             <div class="section-box">
                 <div class="section-title black-text">Experience</div>
             </div>
             <div>
-                {% assign sorted_experience = site.experience | reverse %}
-                {% for experience in sorted_experience %}
+                {% for experience in site.data.experience %}
+                    {% assign experience_description = experience.description | markdownify %}
                     {% assign experience_subtitle = experience.tagline
                                                   | append: "<div class='vertical-spacer spacer-tiny'></div>"
                                                   | append: experience.date_string %}
@@ -177,14 +176,13 @@ layout: default
                                             main_header=experience.title
                                             right_header=experience.location
                                             subtitle=experience_subtitle
-                                            content=experience.content %}
+                                            content=experience_description %}
                 {% endfor %}
             </div>
         </div>
     </div>
 </section>
-{% endcomment %}
-<section class="cv-section gray-cv-section" id="teaching">
+<section class="cv-section" id="teaching">
     <div class="wrapper">
         <div class="small-wrapper">
             <div class="section-box">

@@ -1,0 +1,58 @@
+# Entries appear in the order listed, newest first. Descriptions support Markdown.
+- title: MongoDB Research
+  date_string: Feb 2023 – Current
+  location: New York, NY
+  tagline: Senior Research Engineer, Cryptography
+  link: http://mongodb.com/
+  description: |-
+    Conducting research with MongoDB's [Cryptography Research Group](https://www.mongodb.com/company/research/cryptography-research-group). Collaborating with MongoDB product and engineering teams to transfer and deploy the latest research in cryptography and privacy to practical products.
+
+- title: D. E. Shaw & Co.
+  date_string: Feb 2022 – Feb 2023
+  location: New York, NY
+  tagline: Systems Engineer, Platform Engineering and Information Security
+  link: http://deshaw.com/
+  description: |-
+    Developed tools and systems related to Linux platform security on-prem and in the cloud.
+
+- title: Encrypted Systems Lab / Cloud Security Group
+  date_string: Fall 2020 – Spring 2022
+  location: Providence, RI
+  tagline: Undergraduate Researcher
+  link: http://esl.cs.brown.edu/
+  description: |-
+    Applied cryptography research with Seny Kamara and Roberto Tamassia on structured encryption schemes and leakage-abuse attacks. (Recipient of the $10,000 Randy Pausch Computer Science Undergraduate Summer Research Award for Summer 2021 research funding.)
+
+- title: Google
+  date_string: Summer 2020
+  location: Remote
+  tagline: Software Engineering Intern
+  link: https://google.com/
+  description: |-
+    Developed an open-source OpenSSL engine in C++ allowing OpenSSL-backed web servers to immediately perform TLS signing operations with [Google Cloud HSM](https://cloud.google.com/kms/docs/hsm) private keys without any source code modifications.
+
+    - All source code available on Github at [googleinterns/cloud-kms-oss-tools](https://github.com/googleinterns/cloud-kms-oss-tools).
+
+- title: Brown PLT (Programming Languages Team)
+  date_string: Summer 2018
+  location: Providence, RI
+  tagline: Undergraduate Researcher
+  link: https://cs.brown.edu/research/plt/
+  description: |-
+    Created a port of TensorFlow.js for Pyret, a functional scripting language designed for education, to develop Pyret programs with machine learning capabilities. Prototyped implementations for a Pyret Jupyter “kernel” to support Pyret "notebooks" and a command-line Pyret REPL.
+
+- title: Order (formerly Negotiatus)
+  date_string: Summer 2017
+  location: New York, NY
+  tagline: Software Engineering Intern
+  link: https://www.order.co/
+  description: |-
+    Co-developed automated sales lead information validation tool. Streamlined operations team workflows with Slack integrations and automated price comparison tools integrated with product vendor APIs. Optimized PostgreSQL queries for up to ~500x faster full-text searches.
+
+- title: Order (formerly Negotiatus)
+  date_string: Summer 2016
+  location: New York, NY
+  tagline: Software Engineering Intern
+  link: https://www.order.co/
+  description: |-
+    Created client-facing system for customers to automatically schedule recurring orders. Set up continuous integration pipeline and co-wrote test suite from scratch for several thousand lines of code with over 70% coverage. Built web scrapers to automate previously manual product price point collection. Led development of company Ruby style guide.
