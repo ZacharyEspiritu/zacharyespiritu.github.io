@@ -4,7 +4,7 @@ My research vision is to _deploy_ real-world, privacy-preserving systems to ever
 My [recent published work](#publications) has covered things like
 
 * Cryptanalysis of confidential computing and cryptographic systems
-* Breaking isolation in multi-tenant (and multi-agent) systems
+* Breaking isolation in multi-tenant (and multi-agent) systems (with the _Database Security Initiative_ with my wonderful collaborators at University of Chicago)
 * New formal methods for cryptographic systems
 * Building privacy-preserving, deployed systems (particularly for at-risk communities and in high-risk, heavily constrained scenarios)
 
