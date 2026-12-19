@@ -5,7 +5,7 @@
   tagline: Senior Research Engineer, Cryptography
   link: http://mongodb.com/
   description: |-
-    Conducting research with MongoDB's [Cryptography Research Group](https://www.mongodb.com/company/research/cryptography-research-group). Collaborating with MongoDB product and engineering teams to transfer and deploy the latest research in cryptography and privacy to practical products.
+    Lead independent research agendas spanning applied cryptography, systems security, confidential computing, and isolation in multi-tenant systems. Develop research prototypes and collaborate with engineering teams to translate cryptographic research into practical security mechanisms, such as [Queryable Encryption](https://www.mongodb.com/docs/manual/core/queryable-encryption/). Advise teams across MongoDB on cryptographic designs, security architecture, and emerging threats.
 
 - title: D. E. Shaw & Co.
   date_string: Feb 2022 – Feb 2023

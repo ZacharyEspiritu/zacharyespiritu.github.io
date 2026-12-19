@@ -60,7 +60,8 @@
           the plaintext of queries to a database running entirely inside of a TEE by
           exploiting B+-tree invariants
           that are observable from the updates to
-          encrypted index files.
+          encrypted index files. Our findings expose a systemic weakness in confidential
+          computing architectures and motivate stronger end-to-end security designs.
     - title: "Attacks on Encrypted Response-Hiding Range Search Schemes in Multiple Dimensions"
       show_more: true
       year: 2023
