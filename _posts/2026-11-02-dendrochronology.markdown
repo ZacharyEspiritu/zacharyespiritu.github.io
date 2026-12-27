@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Using Arborism to Break the Confidentiality of Microsoft SQL Server's Always Encrypted (and Other TEE-Based Encrypted DBs)"
+title: "Using Arborism to Break Microsoft SQL Server's Always Encrypted (and Other TEE-Based Encrypted DBs)"
 slug: dendrochronology
 permalink: /blog/dendrochronology
 tagline: "Embedded index metadata in Microsoft SQL Server's Always Encrypted (and many other enclave-based databases) reveals the plaintext histogram of encrypted data, allowing for strong plaintext recovery attacks"
